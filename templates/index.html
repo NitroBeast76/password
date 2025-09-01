@@ -1,0 +1,8 @@
+{# This is the home page. It welcomes the user and provides a link to the
+password form. #} {% extends "base.html" %} {% block title %}Home - Password
+Generator{% endblock %} {% block content %}
+<h1>Welcome to the Password Generator</h1>
+<p>Use the form to generate a secure password.</p>
+<!-- Link to the form page -->
+<a href="{{ url_for('form') }}">Click Here to make your Password</a>
+{% endblock %}

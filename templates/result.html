@@ -1,0 +1,11 @@
+{# This is the result page. It shows the generated password to the user. #} {%
+extends "base.html" %} {% block title %}Generated Password - Password
+Generator{% endblock %} {% block content %}
+<h1>Your Generated Password</h1>
+<div class="password-display">
+  <!-- Display the generated password here -->
+  <h1>{{ password }}</h1>
+</div>
+<!-- Link to generate another password -->
+<a href="{{ url_for('form') }}">Generate Another Password</a>
+{% endblock %}
