@@ -1,11 +1,71 @@
-{# This is the form page. The user chooses the password length here. #} {%
+{# Password form page with improved UI but still only one arg: length #} {%
 extends "base.html" %} {% block title %}Generate Password - Password Generator{%
 endblock %} {% block content %}
-<h1>Generate Your Password</h1>
-<!-- Form to submit the desired password length -->
-<form action="{{ url_for('result') }}" method="post">
-  <label for="length">Password Length:</label>
-  <input type="number" id="length" name="length" min="4" max="32" required />
-  <button type="submit">Generate Password:</button>
+<h1>Create a Strong Password</h1>
+
+<p>
+  A longer password is harder to crack. Use this tool to instantly generate a
+  secure, random password that combines letters, numbers, and symbols.
+</p>
+
+<!-- Password length form -->
+<form action="{{ url_for('result') }}" method="post" style="margin-top: 1.5rem">
+  <label for="length"><strong>Password Length:</strong></label
+  ><br />
+
+  <!-- Number input -->
+  <input
+    type="number"
+    id="length"
+    name="length"
+    min="4"
+    max="32"
+    value="12"
+    required
+  />
+
+  <!-- Range slider (synced with number input) -->
+  <input
+    type="range"
+    id="lengthRange"
+    min="4"
+    max="32"
+    value="12"
+    oninput="document.getElementById('length').value=this.value"
+    style="width: 300px; margin-left: 1rem"
+  />
+
+  <!-- Helper tip -->
+  <p style="font-size: 0.9rem; color: #555; margin-top: 0.5rem">
+    Tip: Use at least <strong>12 characters</strong> for personal accounts, and
+    <strong>16+</strong> characters for sensitive or financial accounts.
+  </p>
+
+  <!-- Preset quick-select buttons -->
+  <div style="margin-top: 1rem">
+    <span style="font-size: 0.9rem; margin-right: 0.5rem">Quick Select:</span>
+    <button type="button" onclick="setLength(12)">12</button>
+    <button type="button" onclick="setLength(16)">16</button>
+    <button type="button" onclick="setLength(24)">24</button>
+    <button type="button" onclick="setLength(32)">32</button>
+  </div>
+
+  <!-- Submit button -->
+  <div style="margin-top: 2rem">
+    <button
+      type="submit"
+      style="padding: 0.8rem 2rem; font-size: 1.1rem; border-radius: 8px"
+    >
+      Generate Password
+    </button>
+  </div>
 </form>
+
+<!-- Small inline script to sync quick-select with inputs -->
+<script>
+  function setLength(val) {
+    document.getElementById("length").value = val;
+    document.getElementById("lengthRange").value = val;
+  }
+</script>
 {% endblock %}

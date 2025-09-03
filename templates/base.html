@@ -17,6 +17,17 @@ It includes the page title, links to the CSS file, and a navigation bar.
   <body>
     {% block header %}
     <header>
+      <figure>
+        <img
+          src="{{ url_for('static', filename='logo.png') }}"
+          alt="Logo"
+          style="width: 300px; height: auto"
+        />
+        <a
+          href="{{ url_for('index') }}"
+          style="font-size: 2rem; color: #022627; text-decoration: none"
+        ></a>
+      </figure>
       <nav>
         <ul>
           <li><a href="{{ url_for('index') }}">Home</a></li>

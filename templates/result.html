@@ -1,11 +1,125 @@
-{# This is the result page. It shows the generated password to the user. #} {%
-extends "base.html" %} {% block title %}Generated Password - Password
-Generator{% endblock %} {% block content %}
-<h1>Your Generated Password</h1>
-<div class="password-display">
-  <!-- Display the generated password here -->
-  <h1>{{ password }}</h1>
+{# Result page for showing the generated password #} {% extends "base.html" %}
+{% block title %}Generated Password - Password Generator{% endblock %} {% block
+content %}
+<h1>Your Secure Password</h1>
+
+<div
+  class="password-display"
+  style="
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #f9f9f9;
+    max-width: 600px;
+  "
+>
+  {# Security feedback #} {% if character_length < 1 %}
+  <p style="color: #b00; font-weight: bold">
+    Password length must be at least 1.
+  </p>
+  {% elif character_length <= 8 %}
+  <p style="color: #d9534f; font-weight: bold">
+    ⚠ Weak Security — very easy to crack.
+  </p>
+  {% elif character_length <= 11 %}
+  <p style="color: #f0ad4e; font-weight: bold">
+    Moderate Security — can still be cracked with enough time.
+  </p>
+  {% elif character_length <= 13 %}
+  <p style="color: #5bc0de; font-weight: bold">
+    Strong Security — recommended for most accounts.
+  </p>
+  {% elif character_length <= 15 %}
+  <p style="color: #5cb85c; font-weight: bold">
+    Very Strong Security — highly resistant to attacks.
+  </p>
+  {% else %}
+  <p style="color: #4cae4c; font-weight: bold">
+    ✔ Excellent Security — extremely difficult to crack.
+  </p>
+  {% endif %} {# Password display with mask/unmask #}
+  <div style="margin-top: 1rem">
+    <input
+      type="password"
+      id="passwordField"
+      value="{{ password }}"
+      readonly
+      style="
+        width: 100%;
+        padding: 0.6rem;
+        font-size: 1.2rem;
+        font-family: monospace;
+        letter-spacing: 1px;
+      "
+    />
+    <div style="margin-top: 0.8rem">
+      <button
+        type="button"
+        onclick="toggleVisibility()"
+        style="margin-right: 0.5rem; padding: 0.5rem 1rem"
+      >
+        Show/Hide
+      </button>
+      <button
+        type="button"
+        onclick="copyPassword()"
+        style="margin-right: 0.5rem; padding: 0.5rem 1rem"
+      >
+        Copy
+      </button>
+      <button
+        type="button"
+        onclick="downloadPassword()"
+        style="padding: 0.5rem 1rem"
+      >
+        Download
+      </button>
+    </div>
+  </div>
+
+  {# Estimated crack time (length-based, rough) #}
+  <p style="margin-top: 1rem; font-size: 0.9rem; color: #555">
+    Estimated Crack Time: {% if character_length <= 8 %} Seconds to minutes {%
+    elif character_length <= 11 %} Hours to days {% elif character_length <= 13
+    %} Weeks to months {% elif character_length <= 15 %} Years {% else %}
+    Centuries+ {% endif %}
+  </p>
 </div>
-<!-- Link to generate another password -->
-<a href="{{ url_for('form') }}">Generate Another Password</a>
+
+{# Navigation links #}
+<div style="margin-top: 2rem">
+  <a href="{{ url_for('form') }}" style="margin-right: 1rem"
+    >Generate Another Password</a
+  >
+  <a href="{{ url_for('index') }}">Return to Home</a>
+</div>
+
+{# Scripts for buttons #}
+<script>
+  function toggleVisibility() {
+    const field = document.getElementById("passwordField");
+    field.type = field.type === "password" ? "text" : "password";
+  }
+
+  function copyPassword() {
+    const field = document.getElementById("passwordField");
+    field.type = "text"; // temporarily unmask for copy
+    field.select();
+    document.execCommand("copy");
+    field.type = "password"; // re-mask
+    alert("Password copied to clipboard!");
+  }
+
+  function downloadPassword() {
+    const password = "{{ password }}";
+    const blob = new Blob([password], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "generated_password.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+</script>
 {% endblock %}

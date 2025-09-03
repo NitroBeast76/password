@@ -1,8 +1,37 @@
-{# This is the home page. It welcomes the user and provides a link to the
-password form. #} {% extends "base.html" %} {% block title %}Home - Password
-Generator{% endblock %} {% block content %}
-<h1>Welcome to the Password Generator</h1>
-<p>Use the form to generate a secure password.</p>
-<!-- Link to the form page -->
-<a href="{{ url_for('form') }}">Click Here to make your Password</a>
+{# This is the home page. It welcomes the user and provides context about
+password security, introducing the generator as a solution. #} {% extends
+"base.html" %} {% block title %}Home - Password Generator{% endblock %} {% block
+content %}
+<h1>Secure Your Digital Life</h1>
+
+<p>
+  In today’s world, cyber threats are growing at an unprecedented rate. Weak or
+  reused passwords remain one of the most common ways hackers gain access to
+  personal accounts, sensitive information, and even financial data. With
+  automated tools, attackers can break short or predictable passwords in
+  seconds.
+</p>
+
+<p>
+  The best defense is simple: use strong, unique passwords that cannot be easily
+  guessed or cracked. That’s where this Password Generator comes in. Our tool
+  instantly creates secure, randomized passwords that combine letters, numbers,
+  and symbols — giving you protection against brute force attacks and
+  dictionary-based hacking attempts.
+</p>
+
+<p>
+  By using this generator, you take the first step toward safeguarding your
+  online presence. No more weak passwords. No more unnecessary risk.
+</p>
+
+<!-- Call-to-action button -->
+<div style="margin-top: 2rem">
+  <button
+    onclick="location.href='{{ url_for('form') }}'"
+    style="padding: 1rem 2rem; font-size: 1.2rem; border-radius: 8px"
+  >
+    Generate
+  </button>
+</div>
 {% endblock %}

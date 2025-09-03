@@ -1,43 +1,134 @@
+/* ==========================
+   GLOBAL RESET & BASE STYLES
+   ========================== */
+* {
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 20px;
+  background-color: #B4D0C8;
+  margin: 0;
+  padding: 0;
+  font-size: 1.8rem; /* 18px */
+  font-family: sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04rem;
+  word-spacing: 0.1rem;
+  color: #022627;
 }
 
+/* ==========================
+   TYPOGRAPHY
+   ========================== */
 h1 {
-    color: #131212;
+  font-weight: 500;
+  font-size: 2.4rem;
+  margin: 0 0 1rem 0;
+  color: #022627;
 }
 
-.password-display h1{
-    background-color: #fff;
-    border: 1px solid #ddd;
-    padding: 10px;
-    margin-top: 20px;
-    text-align: center;
+.password-display h1 {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  margin-top: 2rem;
+  text-align: center;
+  border-radius: 0.8rem;
 }
 
-header{
-    background-color: #0923b6;
-    color: white;
-    padding: 10px 0;
-    text-align: center;
-    margin-bottom: 20px;
+/* ==========================
+   HEADER & NAV
+   ========================== */
+header {
+  background-color: #022627;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
+nav {
+  display: flex;
+  gap: 2rem;
+  padding: 0;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 500;
+  text-decoration: none;
+  color: #a9ac05;
+  font-size: 2rem;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: #405A53;
+  transform: translateY(-0.5rem) rotate(2deg) scale(1.05);
+}
+
+/* ==========================
+   MAIN CONTENT
+   ========================== */
+main {
+  padding: 2rem;
+  margin: 2rem;
+  font-size: 1.6rem;
+  opacity: 0;
+  transform: translateY(1rem);
+  animation: fadeInForMain 1s ease-out forwards;
+}
+
+@keyframes fadeInForMain {
+  to {
+    opacity: 1;
+    transform: translateY(-2rem);
+  }
+}
+
+/* ==========================
+   FORM STYLES
+   ========================== */
 form {
-    background-color: #fff;
-    border: 1px solid #ddd;
-    padding: 10px;
-    margin-top: 20px;
+  background-color: #c2dfd6;
+  padding: 3rem;
+  margin: 5rem auto;
+  width: 55rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
 }
 
-header nav{
-    margin-top: 10px;
-    color: white;
-    text-decoration: none;
-    font-size: 18px;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
+/* ==========================
+   BUTTONS
+   ========================== */
+button {
+  padding: 1rem 2rem;
+  margin: 1rem 0;
+  background-color: #022627;
+  color: #09c0c3;
+  border-radius: 1.5rem;
+  border: 0.1rem solid #09c0c3;
+  font-size: 1.6rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background-color: #09c0c3;
+  color: #022627;
 }
